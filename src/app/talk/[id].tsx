@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AiError, getFeedback, takeTurn, WHY, type Answer } from '@/ai/client';
+import { useReady } from '@/ai/useReady';
 import { addTalk, type Draft } from '@/practice/record';
 import { ANSWERS, findScene, LEVELS, MAX_SECONDS, OWN, type Level, type Scene } from '@/practice/scenes';
 import { missionsFor, type Mission } from '@/practice/missions';
@@ -45,6 +46,7 @@ function Brief({ scene, onStart }: { scene: Scene; onStart: (level: Level, about
   const [about, setAbout] = useState('');
   const [more, setMore] = useState(own);
   const [settled, setSettled] = useState(false);
+  const { why: down, checking, go } = useReady();
   useEffect(() => { const timer = setTimeout(() => setSettled(true), 2400); return () => clearTimeout(timer); }, []);
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -67,7 +69,8 @@ function Brief({ scene, onStart }: { scene: Scene; onStart: (level: Level, about
             style={[s.input, { backgroundColor: t.card, color: t.ink, borderColor: t.line, minHeight: 84 }]} />
         ) : <TextLink label="Add details" onPress={() => setMore(true)} />}
         <View style={{ gap: 14 }}>
-          <Button icon="mic" label="Start" disabled={own && about.trim().length < 10} onPress={() => onStart(level, about.trim())} />
+          {down ? <Body bold accessibilityLiveRegion="polite" style={{ textAlign: 'center' }}>{down}</Body> : null}
+          <Button icon={down ? 'again' : 'mic'} label={down ? 'Try again' : 'Start'} disabled={checking || (own && about.trim().length < 10)} onPress={() => go(() => onStart(level, about.trim()))} />
           <FinePrint />
         </View>
       </ScrollView>

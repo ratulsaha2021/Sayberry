@@ -119,6 +119,17 @@ test('free Gemini is not offered where its terms forbid it', async () => {
   assert.equal((await onVercel({ 'x-vercel-ip-country': 'DE', 'eas-ip-country': 'BD' })).status, 503);
   assert.deepEqual(hits, []);
 });
+test('the app can ask whether the AI is on, without an AI call', async () => {
+  hits = [];
+  const ask = async (country: string) => { const r = server.ready(new Request('http://x/', { headers: { 'x-vercel-ip-country': country } })); return [r.status, await r.json()]; };
+  assert.deepEqual(await ask('BD'), [200, { ok: true }]);
+  assert.deepEqual(await ask('DE'), [503, { code: 'region' }]);
+  const key = process.env.GEMINI_API_KEY;
+  delete process.env.GEMINI_API_KEY;
+  assert.deepEqual(await ask('BD'), [503, { code: 'no_ai' }]);
+  process.env.GEMINI_API_KEY = key;
+  assert.deepEqual(hits, []);
+});
 test('one visitor cannot use up the free allowance, others still can', async () => {
   reply = { body: ok };
   const codes = [];

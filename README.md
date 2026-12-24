@@ -6,6 +6,24 @@ It also has a practice IELTS Speaking test: all three parts with an AI examiner,
 
 One Expo codebase for Android, iPhone and web, with its own small server.
 
+**Try it: https://sayberry.vercel.app**
+
+![Home screen on a computer, with Berry the strawberry and the row of characters](docs/screenshots/web-berry.png)
+
+## Screenshots
+
+### On a phone
+
+| Home | A talk | Score | IELTS practice | Estimated band |
+|:-:|:-:|:-:|:-:|:-:|
+| <img src="docs/screenshots/phone-home.png" alt="Home on a phone" width="170"> | <img src="docs/screenshots/phone-talk.png" alt="A talk on a phone" width="170"> | <img src="docs/screenshots/phone-score.png" alt="Score on a phone" width="170"> | <img src="docs/screenshots/phone-ielts.png" alt="IELTS practice on a phone" width="170"> | <img src="docs/screenshots/phone-ielts-result.png" alt="Estimated band on a phone" width="170"> |
+
+### On a computer
+
+| Home | A talk | Estimated IELTS band |
+|:-:|:-:|:-:|
+| <img src="docs/screenshots/web-home.png" alt="Home on a computer" width="290"> | <img src="docs/screenshots/web-talk.png" alt="A talk on a computer" width="290"> | <img src="docs/screenshots/web-ielts-result.png" alt="Estimated IELTS band on a computer" width="290"> |
+
 ## Run it
 
 1. `npm ci`
@@ -16,7 +34,7 @@ One Expo codebase for Android, iPhone and web, with its own small server.
 
 It runs at https://sayberry.vercel.app on [Vercel](https://vercel.com): `vercel.json` builds the site and `api/index.js` answers every page and AI route.
 
-1. Once: `vercel env add GEMINI_API_KEY production`, and paste the key when it asks.
+1. Once: `vercel env add GEMINI_API_KEY --environment production`, and paste the key when it asks.
 2. `npm run deploy`, also after every change to the code or the key.
 
 `npm test`, `npm run typecheck` and `npm run lint` check the code.

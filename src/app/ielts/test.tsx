@@ -75,8 +75,9 @@ function Test({ mode }: { mode: Mode }) {
         if (!r.heard && here.current) setProblem("I didn't catch your last answer. Move closer.");
         return r;
       } catch (err) {
-        if (go < 1 && err instanceof AiError && err.problem !== 'off' && here.current) { await pause(8000); continue; }
+        if (go < 1 && err instanceof AiError && (err.problem === 'busy' || err.problem === 'failed') && here.current) { await pause(8000); continue; }
         set({ state: 'failed' });
+        if (here.current) setProblem(`${why(err)} Your answers are kept.`); // say so now, not after fourteen questions
         return null;
       }
     }
@@ -130,7 +131,8 @@ function Test({ mode }: { mode: Mode }) {
   const sending = entries.some((e) => e.state === 'sending');
   const failed = entries.filter((e) => e.state === 'failed').length;
   const heard = entries.some((e) => e.state === 'done' && e.text && e.sound);
-  const resend = () => { setProblem(''); entries.forEach((e, i) => { if (e.state === 'failed') void deliver(i, e); }); };
+  // One after another: all at once would run into the free limit.
+  const resend = async () => { setProblem(''); for (const [i, e] of entries.entries()) if (e.state === 'failed' && !(await deliver(i, e))) return; };
   const mark = async () => {
     hush(); setStage('marking'); setProblem('');
     try {
@@ -150,7 +152,7 @@ function Test({ mode }: { mode: Mode }) {
   const title = finished ? 'Done' : mode === 'full' ? `Part ${step.part}` : MODES.find((m) => m.id === mode)!.title;
   const { height } = useWindowDimensions();
   const waiting = stage === 'wait' || stage === 'marking' || (finished && sending);
-  const act: Act = on ? 'listen' : waiting ? 'think' : problem ? 'oops' : speaking ? 'talk' : finished ? 'happy' : 'idle';
+  const act: Act = on ? 'listen' : waiting ? 'think' : problem ? 'oops' : speaking ? 'talk' : finished ? (failed ? 'oops' : 'happy') : 'idle';
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Header title={title} onBack={back} done={at} of={steps.length}>
@@ -162,8 +164,8 @@ function Test({ mode }: { mode: Mode }) {
         <View style={{ alignItems: 'center' }}><Mascot who="ielts" size={!finished && step.card ? Math.max(90, Math.min(170, height - 640)) : Math.max(120, Math.min(300, height - 470))} act={act} level={mic.level} /></View>
         {finished ? (
           <View style={{ gap: 6 }}>
-            <Title size={32} style={{ textAlign: 'center' }}>{stage === 'marking' ? 'Marking…' : sending ? 'Sending…' : heard ? 'Well done!' : 'Nothing heard'}</Title>
-            {failed && !sending ? <Body style={{ textAlign: 'center' }}>{failed} {failed === 1 ? 'answer was' : 'answers were'} not sent.</Body> : null}
+            <Title size={32} style={{ textAlign: 'center' }}>{stage === 'marking' ? 'Marking…' : sending ? 'Sending…' : failed ? 'Not sent yet' : heard ? 'Well done!' : 'Nothing heard'}</Title>
+            {failed && !sending ? <Body style={{ textAlign: 'center' }}>{failed} {failed === 1 ? 'answer is' : 'answers are'} waiting. Keep this page open.</Body> : null}
           </View>
         ) : step.card ? (
           <>

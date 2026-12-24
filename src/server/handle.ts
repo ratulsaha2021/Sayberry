@@ -12,11 +12,14 @@ const allow = makeLimiter(Number(process.env.AI_CALLS_PER_HOUR ?? 60), Number(pr
 let coach: Coach | undefined;
 const fail = (status: number, code: string) => Response.json({ code }, { status });
 
+/** Whether the AI could answer this visitor. Costs no AI call. */
+export const ready = (req: Request) => (!aiAllowedHere(req, 'gemini') ? fail(503, 'region') : process.env.GEMINI_API_KEY?.trim() ? Response.json({ ok: true }, { headers: { 'cache-control': 'no-store' } }) : fail(503, 'no_ai'));
+
 /** One AI route: check the input, check the limits, ask, and turn every failure into a plain code. */
 export async function handle<S extends z.ZodType>(req: Request, schema: S, run: (c: Coach, input: z.infer<S>) => Promise<unknown>) {
   const input = schema.safeParse(await req.json().catch(() => null));
   if (!input.success) return fail(400, 'bad_request');
-  if (!aiAllowedHere(req, 'gemini')) return fail(503, 'no_ai');
+  if (!aiAllowedHere(req, 'gemini')) return fail(503, 'region');
   if (!allow(visitor(req))) return fail(429, 'limit');
   try {
     coach ??= makeAll(gemini());

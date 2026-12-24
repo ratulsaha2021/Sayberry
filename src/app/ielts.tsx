@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useReady } from '@/ai/useReady';
 import { CRITERIA, CRITERION_IDS, MODES } from '@/practice/ielts';
 import { Body, Button, FinePrint, Fold, Screen, Tile, Title } from '@/ui/kit';
 import { Header } from '@/ui/live';
@@ -9,11 +10,12 @@ import { Mascot } from '@/ui/Mascot';
 import { NAME } from '@/brand';
 import { pageMeta } from '@/meta';
 
-const start = (mode: string) => router.push({ pathname: '/ielts/test', params: { mode } });
 
 export const generateMetadata = () => pageMeta(`IELTS speaking practice | ${NAME}`, 'A mock speaking test scored by AI. Practice only, not linked to or approved by IELTS.');
 export default function Ielts() {
   const inset = useSafeAreaInsets();
+  const { why, checking, go } = useReady();
+  const start = (mode: string) => go(() => router.push({ pathname: '/ielts/test', params: { mode } }));
   const { height } = useWindowDimensions();
   const [settled, setSettled] = useState(false);
   useEffect(() => { const timer = setTimeout(() => setSettled(true), 2400); return () => clearTimeout(timer); }, []);
@@ -27,7 +29,8 @@ export default function Ielts() {
           <Title size={32} style={{ textAlign: 'center' }}>What&apos;s your band?</Title>
           <Body style={{ textAlign: 'center' }}>Three parts, just like test day.</Body>
         </View>
-        <Button icon="mic" label={`${full.title}, ${full.time}`} onPress={() => start(full.id)} />
+        {why ? <Body bold accessibilityLiveRegion="polite" style={{ textAlign: 'center' }}>{why}</Body> : null}
+        <Button icon={why ? 'again' : 'mic'} disabled={checking} label={why ? 'Try again' : `${full.title}, ${full.time}`} onPress={() => start(full.id)} />
         <View style={{ flexDirection: 'row', gap: 8 }}>
           {single.map((m) => (
             <Tile key={m.id} accessibilityLabel={`Part ${m.id}: ${m.title}, ${m.time}. ${m.what}`} onPress={() => start(m.id)} style={s.part}>
