@@ -1,0 +1,65 @@
+{
+  "id": "/",
+  "name": "Sayberry",
+  "short_name": "Sayberry",
+  "description": "Practise interviews, everyday English and hard conversations out loud with AI characters, and get a score.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#3d0d38",
+  "background_color": "#3d0d38",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/store/phone-1.jpg",
+      "sizes": "720x1440",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Pick who to talk to"
+    },
+    {
+      "src": "/store/phone-2.jpg",
+      "sizes": "720x1440",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Talk out loud"
+    },
+    {
+      "src": "/store/phone-3.jpg",
+      "sizes": "720x1440",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "See your score"
+    },
+    {
+      "src": "/store/wide-1.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Practise any conversation"
+    }
+  ]
+}

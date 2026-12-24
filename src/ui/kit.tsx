@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View, type PressableProps, type StyleProp, type TextProps, type ViewStyle } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { AI_SHORT } from '@/ai/provider';
+import { useBarColor } from './barColor';
 import { F, MoodContext, moodOf, useTheme } from './theme';
 import { Glow } from './Voiceprint';
 
@@ -12,6 +13,7 @@ export const useWide = () => useWindowDimensions().width >= 820;
 /** Gives a screen the colours of one conversation. */
 export function Screen({ mood, children }: { mood: string; children: ReactNode }) {
   const m = moodOf(mood);
+  useBarColor(m.deep);
   return <MoodContext value={m}><View style={{ flex: 1, backgroundColor: m.deep }}><Glow y="8%" strength={0.42} />{children}</View></MoodContext>;
 }
 
@@ -59,6 +61,7 @@ const ICONS = {
   words: '<path d="M4 6.500h16M4 12h16M4 17.500h9" stroke="C" stroke-width="2" stroke-linecap="round"/>',
   down: '<path d="M5 9l7 7 7-7" fill="none" stroke="C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   mic: '<path d="M12 3.500a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3z" fill="C"/><path d="M6 11.500a6 6 0 0 0 12 0M12 17.500V21" fill="none" stroke="C" stroke-width="1.800" stroke-linecap="round"/>',
+  get: '<path d="M12 4v11M7 10.500l5 5 5-5M5 20h14" fill="none" stroke="C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   send: '<path d="M12 20V5M5.500 11.500 12 5l6.500 6.500" fill="none" stroke="C" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>',
   back: '<path d="M15 5l-7 7 7 7" fill="none" stroke="C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   next: '<path d="M9 5l7 7-7 7" fill="none" stroke="C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',

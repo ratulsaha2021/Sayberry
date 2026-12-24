@@ -48,6 +48,7 @@ It runs at https://sayberry.vercel.app on [Vercel](https://vercel.com): `vercel.
 - **IELTS practice:** see below.
 - **Points:** a talk earns its score, 20 for each mission and 30 for the scene of the day. Missions are checked in code (`src/practice/missions.ts`), ranks are in `src/practice/record.ts`.
 - **Characters:** Berry and eleven others are drawn in code (`src/ui/cast.ts`) and moved in `src/ui/Mascot.tsx`: they wave, talk, listen, think and celebrate. To add a scene, add a look and a mood (`src/ui/theme.ts`). The line figure behind them is decoration, not an analysis of the voice.
+- **Home screen:** people can add the site to their phone like an app. `public/manifest.json` holds its name, icons and pictures, `src/web/install.ts` picks the right steps for each browser, and the button is `src/ui/GetApp.tsx`. It still needs the internet.
 - **Storage:** conversations and scores stay on the device. The server stores nothing.
 
 | Folder | What is in it |
@@ -55,6 +56,7 @@ It runs at https://sayberry.vercel.app on [Vercel](https://vercel.com): `vercel.
 | `src/app` | Screens and the API routes |
 | `src/practice` | Scenes, IELTS questions, missions, measurements and saved progress |
 | `src/server` | Prompts, marking, the Gemini connection and usage limits |
+| `src/web` | Adding the site to the home screen |
 | `src/voice` | Microphone and spoken voice |
 | `src/ui` | Characters, colours of each scene and shared parts |
 

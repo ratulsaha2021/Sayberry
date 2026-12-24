@@ -7,7 +7,9 @@ import { overall, showBand } from '@/practice/ielts';
 import { DAILY_POINTS, dailyDone, rank, streak, total } from '@/practice/record';
 import { OWN, SCENES, sceneOfDay } from '@/practice/scenes';
 import { useStore } from '@/practice/store';
+import { useBarColor } from '@/ui/barColor';
 import { Dial, makeDial, STEP } from '@/ui/Dial';
+import { GetApp } from '@/ui/GetApp';
 import { Body, Button, Count, MAX_WIDTH, Meter, Title, useWide } from '@/ui/kit';
 import { Head, Mascot, Sparks } from '@/ui/Mascot';
 import { MoodContext, moodOf } from '@/ui/theme';
@@ -49,6 +51,7 @@ export default function Home() {
   const [dial] = useState(() => makeDial(CAST.length, index, (i) => { setIndex(i); tick(); }));
   const at = CAST[index];
   const mood = moodOf(at.id);
+  useBarColor(mood.deep);
   const start = () => { if (!dial.swiping()) open(at.id); };
   const days = streak(save, now);
   const r = rank(save.points);
@@ -73,6 +76,7 @@ export default function Home() {
             <Sparks who={at.id} height={height} />
             <View style={[s.page, s.top]}>
               <Title size={26} style={{ flex: 1 }}>{NAME}</Title>
+              <GetApp />
               <Count name="flame" value={days} label={`${days}-day streak`} />
               <Count name="star" value={save.points} label={`${save.points} points`} />
             </View>
